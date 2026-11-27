@@ -14,6 +14,15 @@
       }
     } catch (e) {}
   })();
+  // Theme page dikhne se pehle hi set karo (light = color comic, dark = black & white manga)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,23 +39,25 @@
     --cyan: #2EC4F1;
     --cyan-2: #16A6D9;
     --cyan-soft: #C4EEFB;
+    --shadow: #000;
     --display: "Bangers", Impact, "Arial Black", sans-serif;
     --body: "Comic Neue", "Comic Sans MS", cursive;
     --pop: cubic-bezier(.34, 1.56, .64, 1);
     --gutter: clamp(12px, 4vw, 40px);
     --star: polygon(100% 50%, 84.8% 59.3%, 93.3% 75%, 75.5% 75.5%, 75% 93.3%, 59.3% 84.8%, 50% 100%, 40.7% 84.8%, 25% 93.3%, 24.5% 75.5%, 6.7% 75%, 15.2% 59.3%, 0% 50%, 15.2% 40.7%, 6.7% 25%, 24.5% 24.5%, 25% 6.7%, 40.7% 15.2%, 50% 0%, 59.3% 15.2%, 75% 6.7%, 75.5% 24.5%, 93.3% 25%, 84.8% 40.7%);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --page: #141A33;
-      --dots: #242D55;
-      --page-text: #F4F4F4;
-    }
-  }
-  :root[data-theme="dark"] {
-    --page: #141A33;
-    --dots: #242D55;
-    --page-text: #F4F4F4;
+  /* Dark theme = black & white manga style. Colors swap to ink, paper and grey screentone. */
+  html[data-theme="dark"] {
+    --paper: #FFFFFF;
+    --page: #0B0B0B;
+    --dots: #1F1F1F;
+    --page-text: #F2F2F2;
+    --yellow: #FFFFFF;
+    --red: #000000;
+    --cyan: #C9C9C9;
+    --cyan-2: #F2F2F2;
+    --cyan-soft: #E6E6E6;
+    --shadow: #5A5A5A;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -79,7 +90,7 @@
     position: relative;
     background: var(--paper);
     border: 4px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
+    box-shadow: 6px 6px 0 var(--shadow);
   }
   .caption {
     display: block; width: fit-content; max-width: 46ch;
@@ -87,7 +98,7 @@
     padding: 8px 14px;
     background: var(--yellow);
     border: 3px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
     font-weight: 700;
   }
   .caption.white { background: #fff; }
@@ -98,7 +109,7 @@
     background: #fff;
     border: 3px solid var(--ink);
     border-radius: 28px;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 4px 4px 0 var(--shadow);
     font-weight: 700; font-size: 1.2rem; line-height: 1.25;
   }
   .speech p { margin: 0; }
@@ -128,12 +139,12 @@
     background: #fff;
     border: 3px solid var(--ink);
     border-radius: 6px;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 4px 4px 0 var(--shadow);
     cursor: pointer;
     transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .12s;
   }
-  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--yellow); }
-  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); background: var(--yellow); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
   .btn.primary { background: var(--red); color: #fff; }
   .btn.primary:hover { background: var(--ink); color: var(--yellow); }
 
@@ -144,7 +155,7 @@
     padding: 10px 16px;
     background: var(--red);
     border: 4px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
+    box-shadow: 6px 6px 0 var(--shadow);
   }
   .logo {
     font-family: var(--display); font-size: 1.9rem; letter-spacing: .04em; line-height: 1;
@@ -156,7 +167,7 @@
   .masthead nav { display: flex; gap: 10px; }
   .masthead nav a {
     font-family: var(--display); font-size: 1.2rem; letter-spacing: .05em; text-decoration: none;
-    padding: 3px 12px 1px; background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    padding: 3px 12px 1px; background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow);
     transition: background-color .12s, transform .12s;
   }
   .masthead nav a:hover { background: var(--yellow); transform: rotate(-3deg); }
@@ -252,7 +263,7 @@
     color: var(--yellow);
     background: var(--red);
     border: 4px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
+    box-shadow: 6px 6px 0 var(--shadow);
     -webkit-text-stroke: 1.5px var(--ink); paint-order: stroke fill;
     text-shadow: 3px 3px 0 var(--ink);
     rotate: -1deg;
@@ -313,7 +324,7 @@
   .skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 7px; }
   .skills dd span {
     padding: 1px 9px; font-size: .95rem; font-weight: 700;
-    background: #fff; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+    background: #fff; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--shadow);
     transition: transform .15s var(--pop), background-color .15s;
   }
   .skills dd span:hover { background: var(--yellow); transform: rotate(-4deg) scale(1.08); }
@@ -341,7 +352,7 @@
     padding: 8px 18px 4px;
     font-family: var(--display); font-size: clamp(1.5rem, 6vw, 4.2rem); letter-spacing: .03em; line-height: 1.05;
     color: var(--ink); text-decoration: none;
-    background: #fff; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+    background: #fff; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow);
     overflow-wrap: anywhere;
     transition: transform .15s var(--pop), background-color .15s;
   }
@@ -364,6 +375,43 @@
     font: inherit; color: var(--page-text); background: none; border: 0; padding: 0;
     cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
   }
+
+  /* =========================================================
+     DARK THEME: black & white manga look
+     ========================================================= */
+  html[data-theme="dark"] :focus-visible { outline-color: #9A9A9A; }
+  html[data-theme="dark"] .progress { background: #fff; border-bottom-color: #000; }
+  html[data-theme="dark"] .masthead { border-color: #fff; }
+  html[data-theme="dark"] .masthead nav a:hover,
+  html[data-theme="dark"] .btn:hover,
+  html[data-theme="dark"] .skills dd span:hover { background: #D6D6D6; }
+  html[data-theme="dark"] .btn.primary:hover { background: #fff; color: #000; }
+  html[data-theme="dark"] .splash {
+    background:
+      radial-gradient(ellipse 50% 38% at 24% 30%, #fff 40%, rgba(255, 255, 255, 0) 78%),
+      radial-gradient(ellipse at 78% 24%, #fff 0 14%, rgba(255, 255, 255, 0) 48%),
+      repeating-conic-gradient(from 0deg at 78% 24%, #000 0 .6deg, #fff .6deg 4.5deg);
+  }
+  @media (max-width: 900px) {
+    html[data-theme="dark"] .splash {
+      background:
+        radial-gradient(ellipse 95% 26% at 40% 20%, #fff 45%, rgba(255, 255, 255, 0) 85%),
+        radial-gradient(circle at 50% 74%, #fff 0 8%, rgba(255, 255, 255, 0) 30%),
+        repeating-conic-gradient(from 0deg at 50% 74%, #000 0 .6deg, #fff .6deg 4.5deg);
+    }
+  }
+  html[data-theme="dark"] .splash::after {
+    background: radial-gradient(rgba(0, 0, 0, .3) 1.2px, transparent 1.7px) 0 0 / 7px 7px;
+  }
+  html[data-theme="dark"] .chap-no { background: #fff; color: #000; }
+  html[data-theme="dark"] .chapter-title h2 { border-color: #fff; }
+  html[data-theme="dark"] .work .panel::before {
+    background: radial-gradient(rgba(0, 0, 0, .32) 1.3px, transparent 1.8px) 0 0 / 7px 7px;
+  }
+  html[data-theme="dark"] .finale {
+    background: repeating-conic-gradient(from 0deg at 85% 100%, #DADADA 0 6deg, #fff 6deg 12deg);
+  }
+  html[data-theme="dark"] .finale .big:hover { background: #E6E6E6; }
 
   /* =========================================================
      ANIMATIONS (sirf jab html par .js class ho)
@@ -635,6 +683,16 @@
     }
     function label() { btn.textContent = isDark() ? 'Switch to light theme' : 'Switch to dark theme'; }
     label();
+    // Agar user ne khud theme nahi chuni, to system ki setting follow karo
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        var chosen = null;
+        try { chosen = localStorage.getItem('theme'); } catch (err) {}
+        if (chosen) return;
+        root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        label();
+      });
+    } catch (e) {}
     btn.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
