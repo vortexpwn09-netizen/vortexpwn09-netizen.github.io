@@ -249,6 +249,17 @@
   .work .stack { display: block; margin-top: 6px; color: var(--muted); font-size: 0.95rem; }
   .work .year { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+  .more {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px 24px;
+    margin-top: 36px;
+    padding: 22px 24px;
+    border: 2px dashed var(--ink);
+    border-radius: 14px;
+    background: var(--paper);
+  }
+  .more p { margin: 0; max-width: 46ch; font-size: 1.15rem; font-weight: 500; }
+
   /* ---------- about ---------- */
   .about-grid {
     display: grid;
@@ -480,6 +491,11 @@
             <span class="year">2026</span>
           </li>
         </ul>
+
+        <div class="more" data-reveal>
+          <p>More projects live on my Discord server. Join to see everything else I'm building.</p>
+          <a class="btn primary" href="https://discord.gg/eCqg65XjFx" target="_blank" rel="noopener">Join my Discord</a>
+        </div>
       </section>
 
       <!-- ================= ABOUT ================= -->
@@ -545,6 +561,7 @@
         <div class="links" data-stagger>
           <button class="btn" type="button" id="copyEmail" data-email="pragyalimited09@gmail.com">Copy email</button>
           <a class="btn" href="https://github.com/vortexpwn09-netizen" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://discord.gg/eCqg65XjFx" target="_blank" rel="noopener">Discord</a>
         </div>
       </section>
     </main>
