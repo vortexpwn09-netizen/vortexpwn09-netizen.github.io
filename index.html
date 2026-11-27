@@ -240,12 +240,19 @@
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
     margin: 26px 0 0; padding: 0; list-style: none;
   }
-  .roles .panel { padding: 20px 20px 18px; }
+  .roles .panel { padding: 20px 64px 18px 20px; }
   .roles strong {
     display: block; font-family: var(--display); font-weight: 400;
     font-size: 1.9rem; letter-spacing: .03em; line-height: 1;
   }
   .roles .burst { top: -26px; right: -12px; width: 84px; height: 84px; font-size: 1.15rem; }
+  .roles .sticker {
+    position: absolute; z-index: 3;
+    top: -48px; right: -16px;
+    width: 92px; height: auto;
+    rotate: 10deg;
+    filter: drop-shadow(3px 3px 0 var(--shadow));
+  }
 
   /* ---------- chapters ---------- */
   .chapter { padding-top: clamp(56px, 9vh, 96px); }
@@ -451,9 +458,9 @@
   .js .chapter-title { opacity: 0; transform: translateX(-40px); transition: opacity .4s ease-out, transform .6s var(--pop); }
   .js .chapter-title.in { opacity: 1; transform: none; }
 
-  .js .burst { transform: scale(0); transition: transform .5s var(--pop) .35s; }
-  .js .in .burst, .js .ready .roles .burst { transform: scale(1); }
-  .js.ready .roles .burst { transform: scale(1); transition-delay: 1.5s; }
+  .js .burst, .js .roles .sticker { transform: scale(0); transition: transform .5s var(--pop) .35s; }
+  .js .in .burst { transform: scale(1); }
+  .js.ready .roles .burst, .js.ready .roles .sticker { transform: scale(1); transition-delay: 1.5s; }
 
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
@@ -520,7 +527,7 @@
 
       <ul class="roles">
         <li class="panel seq" style="--d:1050ms">
-          <span class="burst" aria-hidden="true"><span>ZAP!</span></span>
+          <img class="sticker" src="images/sticker-books.webp" width="320" height="320" alt="" aria-hidden="true">
           <strong>AI Engineer</strong>Intelligent systems and AI products
         </li>
         <li class="panel seq" style="--d:1150ms">
