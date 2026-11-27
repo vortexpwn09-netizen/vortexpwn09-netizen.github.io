@@ -239,6 +239,7 @@
   .roles {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
     margin: 26px 0 0; padding: 0; list-style: none;
+    position: relative; z-index: 5; /* stickers figure ke upar, figure peeche */
   }
   .roles .panel { padding: 20px 64px 18px 20px; }
   .roles strong {
@@ -476,7 +477,7 @@
     .about { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .roles { grid-template-columns: 1fr; gap: 46px; margin-top: 66px; }
+    .roles { grid-template-columns: 1fr; gap: 34px; }
     .work { grid-template-columns: 1fr; }
     .work h3 { padding-right: 0; padding-top: 14px; }
     .work .feature h3 { padding-top: 34px; }
