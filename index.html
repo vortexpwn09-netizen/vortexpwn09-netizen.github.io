@@ -180,7 +180,7 @@
   .splash h1 {
     margin: 22px 0 0;
     font-family: var(--display); font-weight: 400;
-    font-size: clamp(3.2rem, 14vw, 9.5rem);
+    font-size: clamp(3.2rem, 9.2vw, 8.4rem);
     line-height: .92;
     letter-spacing: .02em;
     color: var(--yellow);
@@ -191,9 +191,29 @@
   .splash h1 .line { display: block; }
   .splash h1 .ch, .splash h1 .chi { display: inline-block; }
   .splash h1 .chi { transition: transform .18s ease-out; }
+  .splash {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 30vw, 400px);
+    column-gap: clamp(16px, 3vw, 40px);
+    align-items: start;
+  }
+  .splash > :not(.hero-art) { grid-column: 1; }
+  .splash > .hero-art {
+    grid-column: 2; grid-row: 1 / span 6;
+    align-self: end;
+    margin-bottom: calc(-1 * clamp(28px, 5vw, 56px));
+    pointer-events: none;
+  }
+  .hero-figure {
+    display: block; width: 100%; height: auto;
+    filter:
+      drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 -3px 0 #000)
+      drop-shadow(8px 6px 0 rgba(0, 0, 0, .3));
+  }
   .hero-bubble {
     position: absolute; z-index: 2;
-    right: clamp(20px, 5vw, 64px); top: clamp(56px, 8vw, 100px);
+    right: 0; bottom: calc(100% + 24px);
+    width: max-content; max-width: 24ch;
     rotate: 3deg;
   }
   .headline {
@@ -364,6 +384,12 @@
     animation: pop .6s var(--pop) both;
     animation-delay: calc(var(--i) * 45ms + 150ms);
   }
+  @keyframes figure-in {
+    0% { opacity: 0; transform: translateY(35%); }
+    100% { opacity: 1; transform: none; }
+  }
+  .js:not(.ready) .hero-figure { opacity: 0; }
+  .js.ready .hero-figure { animation: figure-in .9s var(--pop) .6s both; }
   .js:not(.ready) .seq { opacity: 0; }
   .js.ready .seq { animation: slam .55s ease-out both; animation-delay: var(--d, 0ms); }
 
@@ -383,7 +409,13 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
-    .hero-bubble { position: relative; right: auto; top: auto; margin-top: 26px; }
+    .splash { grid-template-columns: minmax(0, 1fr); }
+    .splash h1 { font-size: clamp(3.2rem, 14vw, 7rem); }
+    .splash > .hero-art {
+      grid-column: 1; grid-row: auto;
+      width: min(340px, 88%);
+      margin: 130px auto calc(-1 * clamp(28px, 5vw, 56px));
+    }
     .about { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
@@ -420,11 +452,6 @@
         <p class="caption cap-top seq" style="--d:80ms">Founder of PRAGYA LIMITED. Ghaziabad, India.</p>
         <h1 aria-label="Pawan Chaudhary"><span class="line" aria-hidden="true"><span class="word">Pawan</span></span><span class="line" aria-hidden="true"><span class="word">Chaudhary</span></span></h1>
 
-        <div class="speech hero-bubble seq" style="--d:950ms">
-          <p>Hi, that's me! Let's build something.</p>
-          <svg class="tail" viewBox="0 0 40 30" aria-hidden="true"><polygon points="0,0 34,0 6,28" fill="#fff"/><polyline points="0,1 6,28 34,1" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>
-        </div>
-
         <p class="caption headline seq" style="--d:700ms">Building intelligence. Engineering experiences. Creating the future.</p>
         <p class="caption white lede seq" style="--d:820ms">AI Engineer and Product Builder crafting intelligent software, immersive digital experiences and technology-driven businesses.</p>
 
@@ -432,6 +459,14 @@
           <a class="btn primary" href="mailto:pragyalimited09@gmail.com">Email me</a>
           <a class="btn" href="#work">See my work</a>
           <a class="btn" href="https://github.com/vortexpwn09-netizen" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <div class="hero-art">
+          <img class="hero-figure" src="images/hero-figure.webp" width="731" height="822" alt="Pencil sketch of a muscular figure with a towel around his neck">
+          <div class="speech hero-bubble seq" style="--d:1300ms">
+            <p>Hi, that's me! Let's build something.</p>
+            <svg class="tail" viewBox="0 0 40 30" aria-hidden="true"><polygon points="0,0 34,0 6,28" fill="#fff"/><polyline points="0,1 6,28 34,1" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>
+          </div>
         </div>
       </section>
 
