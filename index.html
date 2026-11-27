@@ -294,6 +294,18 @@
     content: ""; display: block; height: 3px; margin-top: 6px;
     background: var(--ink);
   }
+  .contact .phone {
+    margin: 20px 0 0;
+    font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+    color: var(--muted);
+  }
+  .contact .phone a {
+    color: var(--ink); font-weight: 650; text-decoration: none; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 92% / 0% 35%;
+    transition: background-size .45s var(--ease);
+  }
+  .contact .phone a:hover { background-size: 100% 35%; }
   .contact .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .contact .hand {
     font-family: var(--hand); font-size: 1.6rem; color: var(--ink);
@@ -524,10 +536,11 @@
       <section id="contact" class="contact">
         <div class="sec-head">
           <h2>Say hello</h2>
-          <p>Have an idea for an AI product, a website or a collaboration? Email is the fastest way to reach me.</p>
+          <p>Have an idea for an AI product, a website or a collaboration? Email me or give me a call.</p>
         </div>
         <p class="hand" aria-hidden="true" data-write>baat karte hain</p>
         <a class="big" href="mailto:pragyalimited09@gmail.com" data-reveal>pragyalimited09@gmail.com</a>
+        <p class="phone" data-reveal style="--d:150ms">or call <a href="tel:+919354573707">+91 93545 73707</a></p>
         <div class="links" data-stagger>
           <button class="btn" type="button" id="copyEmail" data-email="pragyalimited09@gmail.com">Copy email</button>
           <a class="btn" href="https://github.com/vortexpwn09-netizen" target="_blank" rel="noopener">GitHub</a>
